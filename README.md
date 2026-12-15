@@ -39,6 +39,19 @@ node main.ts
 Fully deterministic: no clock, randomness, network, or environment reads, so
 the two grading executions produce byte-identical action logs.
 
+## Dev-window check
+
+`grade-local --driver process` on the kit's dev window (136 hourly bars, all
+seven assets down 3–14%): net PnL −820.76 USDC on 10,000, 42 trades, max
+drawdown 10.3%, 0 rejected orders, guardrails met, and the regrade
+reproduced byte for byte. In offline slice tests (nine overlapping 72h
+slices, equal-weight buy-and-hold as the comparator), the strategy's margin
+over buy-and-hold summed to +141 USDC on the dev slices (6/9 slices ahead)
+and +161 USDC on the time-reversed window used as an up-market stress
+(3/9 slices ahead, larger wins than losses). Losing slices are included in
+those sums; the final window is forward data, so none of this guarantees a
+placement.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

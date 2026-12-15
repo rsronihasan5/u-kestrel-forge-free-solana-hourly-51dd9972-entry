@@ -153,7 +153,9 @@ function decide(batch: Batch): Order[] {
   }
 
   // Trade only past the fee-aware band; sells never fund same-reply buys.
-  const minNotional = Math.max(Number(BigInt(hello.fees.min_notional_quote_units)), 25_000_000);
+  // Skip dust: at least the harness minimum, and at least 0.25% of equity,
+  // so a trade is always worth its 15bp round-trip cost.
+  const minNotional = Math.max(Number(BigInt(hello.fees.min_notional_quote_units)), Math.floor(equity * 0.0025));
   let queuedBuys = 0;
   for (const s of hello.symbols) {
     const inf = info.get(s.symbol);
